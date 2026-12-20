@@ -8,6 +8,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,6 +29,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -36,6 +42,8 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -46,6 +54,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -54,6 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -114,7 +124,7 @@ fun personname() {
         val decr = """
             Джотаро Куджо — высокий и атлетичный юноша с пронзительным взглядом и вечно нахмуренными бровями. Его фирменный образ дополняет чёрная школьная форма гакуран с золотой цепью на воротнике и кепка, козырёк которой плавно переходит в тёмные волосы. За внешней холодностью, молчаливостью и грубоватыми манерами скрывается человек с обострённым чувством справедливости и готовностью защищать близких любой ценой. Он обладает поразительным самообладанием, позволяющим ему сохранять ясный ум и блефовать даже в самых смертоносных ситуациях. В бою Джотаро полагается на свой невероятно сильный и быстрый стенд Star Platinum, способный останавливать время.
         """.trimIndent()
-        val st = "Star Platinum - гуманоидный стенд ближнего боя. Обладает невероятной силой и скоростью ударов."
+        val st = "Star Platinum - гума- ноидный стенд ближнего боя. Обла- дает невероятной силой и скоростью ударов."
         var PersonName by remember { mutableStateOf("Джотаро Куджо") }
         var Badge by remember { mutableStateOf("JoJo's Bizarre Adventure") }
         var Desc by remember { mutableStateOf("$decr") }
@@ -139,7 +149,7 @@ fun personname() {
             ),
             modifier = Modifier
                 .height(50.dp)
-                .width(190.dp),
+                .wrapContentWidth(),
             value = PersonName,
             onValueChange = { PersonName = it },
             shape = RoundedCornerShape(10.dp))
@@ -160,7 +170,7 @@ fun personname() {
                 fontSize = 15.sp
             ),
             modifier = Modifier
-                .width(190.dp),
+                .wrapContentWidth(),
             value = Badge,
             onValueChange = { Badge = it },
             singleLine = false,
@@ -183,11 +193,11 @@ fun personname() {
                 fontSize = 15.sp
             ),
             modifier = Modifier
-                .width(190.dp),
+                .wrapContentWidth(),
             value = Desc,
             onValueChange = { Desc = it },
             singleLine = false,
-            maxLines = 5,
+            maxLines = 4,
             shape = RoundedCornerShape(10.dp))
         TextField(
             label = {Text(
@@ -206,11 +216,11 @@ fun personname() {
                 fontSize = 15.sp
             ),
             modifier = Modifier
-                .width(190.dp),
+                .wrapContentWidth(),
             value = standdesc,
             onValueChange = { standdesc = it },
             singleLine = false,
-            maxLines = 7,
+            maxLines = 6,
             shape = RoundedCornerShape(10.dp))
 
     }
@@ -242,8 +252,8 @@ fun PhotoSelect(
                 contentDescription = "Текущий аватар",
                 modifier = Modifier
                     .size(imagesize.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .border(6.dp, color=bordercolor, shape=RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(10.dp))
+                    .border(6.dp, color=bordercolor, shape=RoundedCornerShape(10.dp))
                     .clickable { selector = !selector }
             )
             if (isMustBadge == true){
@@ -314,7 +324,7 @@ fun avatar(){
         100,
         180,
         true,
-        MaterialTheme.colorScheme.secondary,
+        Yellow,
         "S++"
     )
 }
@@ -389,10 +399,11 @@ fun GifImage(modifier: Modifier = Modifier, gifvalue: Int) {
         model = gifvalue,
         imageLoader = imageLoader,
         contentDescription = null,
-        modifier = modifier.size(120.dp)
+        modifier = modifier.size(120.dp),
+        contentScale = ContentScale.Crop
+
     )
 }
-
 @Composable
 fun containerForAbilities(gifvalue: Int, ability: String, abilityChange: (String) -> Unit, abilitydesc: String, abilitydescchange: (String) -> Unit, fntsize: Int) {
     Column(
@@ -489,7 +500,7 @@ fun containerForAbilities(gifvalue: Int, ability: String, abilityChange: (String
             }
             GifImage(
                 modifier = Modifier
-                    .padding(top=15.dp, end=153.dp)
+                    .padding(top=15.dp, end=153.dp, start=5.dp)
                     .width(90.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .border(width=2.dp, color=DarkPurple, RoundedCornerShape(10.dp)),
@@ -510,27 +521,74 @@ fun abilities(){
     val abilitieslist = listOf(
         R.drawable.doc_2026_12_20_16_37_39,
         R.drawable.doc_2026_12_20_16_37_37,
-        R.drawable.doc_2026_12_20_16_37_31
+        R.drawable.doc_2026_12_20_16_37_31,
+        R.drawable.doc_2026_12_20_21_51_06
     )
-    var abilitiess = mutableListOf(
-        listOf(abilitieslist[0], ability1,  descr1,  14) ,
-        containerForAbilities(gifvalue=abilitieslist[1], ability=ability2, abilityChange={ability2 = it}, abilitydesc=descr2, abilitydescchange={descr2 = it}, fntsize= 14),
-        containerForAbilities(gifvalue=abilitieslist[2], ability=ability3, abilityChange={ability3 = it}, abilitydesc=descr3, abilitydescchange={descr3 = it}, fntsize= 12)
-    )
-    LazyColumn(
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+    var abilitiess = remember {mutableStateListOf(
+        mutableListOf(abilitieslist[0], ability1,  descr1, 14),
+        mutableListOf(abilitieslist[1], ability2,  descr2, 14),
+        mutableListOf(abilitieslist[2], ability3,  descr3, 12)
+    )}
+    var selectorforabilities by remember {mutableStateOf(false)}
+    Button(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(top=500.dp, start=155.dp)
-
-    ) {
-        items(abilitiess) { ite ->
-
-
-
-
+            .padding(top = 440.dp, end=10.dp, start=217.dp)
+            .wrapContentWidth()
+            .wrapContentHeight()
+        ,
+        shape = (RoundedCornerShape(10.dp)),
+        onClick = {
+            selectorforabilities = !selectorforabilities
+        },
+        colors = ButtonDefaults.buttonColors(containerColor = Yellow)
+    ){
+        Text("СПОСОБНОСТИ СТЕНДА", color = DarkPurple, fontSize = 12.sp, maxLines = 1)
+    }
+    AnimatedVisibility(
+        visible = selectorforabilities,
+        enter = slideInVertically(initialOffsetY = {-it}) + fadeIn(),
+        exit = slideOutVertically(targetOffsetY = {-it}) + fadeOut() ) {
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = 500.dp, start = 155.dp)
+        ) {
+            items(abilitiess) { av ->
+                containerForAbilities(
+                    av[0] as Int,
+                    av[1] as String,
+                    { av[1] = it },
+                    av[2] as String,
+                    { av[2] = it },
+                    av[3] as Int
+                )
+            }
+            item() {
+                Button(
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Yellow
+                    ),
+                    modifier = Modifier
+                        .padding(end = 5.dp)
+                        .width(250.dp)
+                        .border(
+                            2.dp, color = DarkPurple, shape = RoundedCornerShape(5.dp)
+                        ),
+                    onClick = {
+                        abilitiess.add(
+                            mutableStateListOf(
+                                abilitieslist[3], "", "", 14
+                            )
+                        )
+                    }
+                ) {
+                    Text("Добавить способность", color = DarkPurple)
+                }
+            }
         }
     }
+
 }
 
 //превью функций - отдельно, потому что box в самом верхнем корне перекрывает
@@ -561,6 +619,16 @@ fun avatarPreview(){
     Task3Theme{
         Box(){
             avatar()
+        }
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun containerPreview(){
+    Task3Theme{
+        Box(){
+            abilities()
         }
     }
 }
