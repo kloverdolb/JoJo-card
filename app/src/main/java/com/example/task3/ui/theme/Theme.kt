@@ -25,7 +25,6 @@ private val LightColorScheme = lightColorScheme(
     primary = DarkPurple,
     secondary = Yellow,
     tertiary = Color.White,
-
     background = DarkPurple,
     surface = Color.White
 
