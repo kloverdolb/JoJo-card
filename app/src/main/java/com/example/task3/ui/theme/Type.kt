@@ -4,9 +4,29 @@ import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.googlefonts.Font
+import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.unit.sp
+import com.example.task3.R
 
-// Set of Material typography styles to start with
+//подключение сертификатов
+val provider = GoogleFont.Provider(
+    providerAuthority = "com.google.android.gms.fonts",
+    providerPackage = "com.google.android.gms",
+    certificates = R.array.com_google_android_gms_fonts_certs
+)
+
+val mainfont = GoogleFont("Montserrat")
+val secondfont = GoogleFont("Inter")
+
+//создание шрифтов
+val montserratFont = FontFamily(
+    Font(googleFont = mainfont, fontProvider = provider, weight = FontWeight.Normal),
+)
+val interFont = FontFamily(
+    Font(googleFont = secondfont, fontProvider = provider, weight = FontWeight.Normal)
+)
+
 val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
